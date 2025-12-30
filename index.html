@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Are You a Potato? A savage, hilarious quiz to reveal your true potato level." />
+  <meta name="theme-color" content="#f59e0b" />
+  <title>Are You a Potato 🥔</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#" id="brandHome" aria-label="Go to home">
+        <div class="logo-wrap">
+          <img src="assets/logo-deen.png" alt="Potato wearing a crown that says DEEN" class="logo"/>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Are You a Potato</div>
+          <div class="brand-sub">A brutally honest personality audit 🥔</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <button class="chip" id="toggleSound" type="button" aria-pressed="true" title="Toggle sound">
+          <span class="chip-emoji">🔊</span><span class="chip-text">Sound</span>
+        </button>
+        <button class="chip" id="toggleTheme" type="button" aria-pressed="false" title="Toggle theme">
+          <span class="chip-emoji">🌙</span><span class="chip-text">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="card view is-active" id="viewHome" aria-labelledby="homeTitle">
+      <div class="hero">
+        <div class="hero-left">
+          <h1 id="homeTitle" class="h1">
+            Are you a potato… <span class="gradient">for real?</span>
+          </h1>
+          <p class="lead">
+            Take the savage quiz. Get your potato rank. Share your shame.
+            <span class="smallnote">Results are 100% scientific*</span>
+          </p>
+          <p class="dedication">
+            This page is dedicated to our supreme leader
+            <span class="deen">Deeeeeeeeeeeeeeeeeen</span>
+          </p>
+
+          <form class="start" id="startForm" autocomplete="on">
+            <label class="label" for="nameInput">Your name</label>
+            <div class="row">
+              <input class="input" id="nameInput" name="name" placeholder="e.g. Michael" required maxlength="30" />
+              <button class="btn btn-primary" type="submit">
+                <span>Start the Roast</span>
+                <span class="btn-icon">🔥</span>
+              </button>
+            </div>
+            <div class="meta">
+              <div class="meta-pill"><span>⏱️</span> ~3–5 mins</div>
+              <div class="meta-pill"><span>🧠</span> 25 questions</div>
+              <div class="meta-pill"><span>🥔</span> 5 potato levels</div>
+            </div>
+          </form>
+
+          <div class="fineprint">
+            *Not actually scientific. But it will feel personal.
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="true">
+          <div class="poster">
+            <div class="poster-top">
+              <div class="poster-badge">OFFICIAL</div>
+              <div class="poster-badge alt">NO MERCY</div>
+            </div>
+            <div class="poster-mid">
+              <div class="poster-emoji">🥔</div>
+              <div class="poster-title">POTATO<br/>ASSESSMENT</div>
+              <div class="poster-sub">Certified by: DEEN</div>
+            </div>
+            <div class="poster-btm">
+              <div class="poster-stat"><div class="k">Accuracy</div><div class="v">Probably</div></div>
+              <div class="poster-stat"><div class="k">Damage</div><div class="v">Emotional</div></div>
+              <div class="poster-stat"><div class="k">Refunds</div><div class="v">No</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card view" id="viewQuiz" aria-live="polite">
+      <div class="quiz-top">
+        <div>
+          <div class="kicker" id="quizKicker">Alright…</div>
+          <div class="subkicker" id="quizCounter">Question 1 of 25</div>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Quiz progress">
+          <div class="bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qtitle" id="questionText">Loading…</div>
+        <div class="options" id="options"></div>
+      </div>
+
+      <div class="nav">
+        <button class="btn" id="prevBtn" type="button">← Previous</button>
+        <button class="btn btn-primary" id="nextBtn" type="button" disabled>
+          <span id="nextBtnLabel">Next</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+
+      <div class="hint">
+        Tip: Answer honestly. Lying only makes you a more advanced potato.
+      </div>
+    </section>
+
+    <section class="card view" id="viewResults" aria-labelledby="resultsTitle">
+      <div class="results-head">
+        <div>
+          <h2 id="resultsTitle" class="h2">Your potato destiny…</h2>
+          <div class="muted" id="resultsSubtitle">We ran the numbers. The numbers screamed.</div>
+        </div>
+        <button class="chip" id="restartChip" type="button" title="Restart">
+          <span class="chip-emoji">🔄</span><span class="chip-text">Restart</span>
+        </button>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-card" id="resultCard">
+          <div class="result-pill" id="resultPill">
+            <div class="result-emoji" id="resultEmoji">🥔</div>
+            <div>
+              <div class="result-level" id="resultLevel">Potato Level</div>
+              <div class="result-score" id="scoreLine">Score: 0/25</div>
+            </div>
+          </div>
+
+          <p class="result-desc" id="resultDesc"></p>
+
+          <div class="share">
+            <button class="btn" id="copyBtn" type="button">Copy result</button>
+            <button class="btn" id="shareBtn" type="button">Share</button>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <div class="side-title">Your Potato Traits</div>
+          <ul class="traits" id="traitsList"></ul>
+
+          <div class="divider"></div>
+
+          <div class="side-title">Leaderboard (local)</div>
+          <div class="muted small">Stored on your device only.</div>
+          <div class="leader" id="leaderboard"></div>
+        </div>
+      </div>
+
+      <div class="footnote muted small">
+        Remember: potatoes are versatile, beloved, and essential. You? We’re still reviewing.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> • Built for chaos • All hail <span class="deen">Deeeeeeeeeeeeeeeeeen</span> 🥔</div>
+      <div class="muted small">Static site — upload anywhere (Netlify, GitHub Pages, Vercel).</div>
+    </div>
+  </footer>
+
+  <audio id="sfxClick" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=" type="audio/wav">
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
